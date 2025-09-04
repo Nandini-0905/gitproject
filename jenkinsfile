@@ -9,9 +9,22 @@ git branch:'main',url:'https:https://github.com/Nandini-0905/gitproject'
 }
 stage('Deploy'){
 steps{
-sh"
+sh '''
 mkdir-p deployed-html
 cp * html deployed-html/
-"'
+'''
+}
+}
+}
+post{
+success{
+publishHTML(target:[
+allowMissing: false,
+KeepAll: true,
+reportDir: 'deployed_html',
+reportFiles: 'form.html',
+reportName: 'MY Webpage'
+])
+}
 }
 }
