@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/pallavikalwa/example-git.git'
+                git branch: 'main', url: 'https://github.com/Nandini-0905/gitproject.git'
             }
         }
 
